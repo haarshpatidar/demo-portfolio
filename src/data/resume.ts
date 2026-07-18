@@ -13,7 +13,7 @@ export const profile = {
 
 export interface Repo {
   name: string;
-  emoji: string;
+  emoji: string;  
   description: string;
   language: string;
   langColor: string;

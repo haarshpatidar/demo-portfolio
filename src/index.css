@@ -27,7 +27,10 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  /* clears the sticky header (62px) + tab bar (~48px) so anchored
+     sections aren't hidden underneath them. Kept just under the 140px
+     scroll-spy line so the targeted section registers as active. */
+  scroll-padding-top: 110px;
 }
 
 body {
@@ -36,7 +39,19 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
   line-height: 1.5;
   overflow-x: hidden;
+  min-height: 100vh;
 }
+
+/* full-height column so the page always covers the viewport and the
+   footer stays pinned to the bottom on short content */
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.app-shell .page { flex: 1 0 auto; }
+.gh-footer { flex-shrink: 0; }
 
 ::selection {
   background: rgba(56, 139, 253, 0.4);
@@ -204,6 +219,143 @@ a:hover { text-decoration: underline; }
   font-weight: 600;
 }
 
+/* ============ mobile hamburger nav ============ */
+.gh-hamburger {
+  display: none; /* shown only on mobile via media query */
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 4px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.gh-hamburger > svg:first-child { color: var(--text); flex-shrink: 0; }
+.gh-hamburger-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.gh-hamburger-label svg { color: var(--text-muted); }
+
+/* full-height dimming backdrop behind the drawer */
+.gh-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 4, 9, 0.6);
+  backdrop-filter: blur(2px);
+  z-index: 200;
+  animation: fade-in 0.25s ease;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* left slide-in drawer, sits over the whole page */
+.gh-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 82vw;
+  max-width: 300px;
+  z-index: 210;
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border);
+  box-shadow: 8px 0 32px rgba(1, 4, 9, 0.7);
+  display: flex;
+  flex-direction: column;
+  animation: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes drawer-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.gh-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.gh-drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+}
+.gh-drawer-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius);
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.gh-drawer-close:hover { background: var(--bg-inset); color: var(--text); }
+
+.gh-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  overflow-y: auto;
+  flex: 1;
+}
+.gh-drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 15px;
+  border-left: 3px solid transparent;
+}
+.gh-drawer-item svg { color: var(--text-muted); flex-shrink: 0; }
+.gh-drawer-item:hover { background: var(--bg-inset); text-decoration: none; }
+.gh-drawer-item.active {
+  background: rgba(56, 139, 253, 0.1);
+  border-left-color: #f78166;
+  font-weight: 600;
+}
+.gh-drawer-item.active svg { color: var(--accent); }
+.gh-drawer-item .counter {
+  margin-left: auto;
+  background: rgba(110, 118, 129, 0.4);
+  font-size: 11px;
+  padding: 0 7px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.gh-drawer-social {
+  display: flex;
+  gap: 18px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+/* below 720px the horizontal tab row collapses into the hamburger menu */
+@media (max-width: 720px) {
+  .gh-tabs { padding: 0 16px; }
+  .gh-tabs-inner { overflow: visible; gap: 0; }
+  .gh-tabs-inner .gh-tab { display: none; }
+  .gh-hamburger { display: flex; }
+}
+
 /* ============ layout ============ */
 .page {
   max-width: 1280px;
@@ -240,6 +392,10 @@ a:hover { text-decoration: underline; }
   position: relative;
   width: 100%;
   max-width: 296px;
+  border-radius: 50%;
+  /* clip the spinning ring's rotated (square) bounding box so it can't
+     create a phantom horizontal scrollbar on narrow screens */
+  overflow: hidden;
 }
 
 .avatar {
@@ -274,9 +430,9 @@ a:hover { text-decoration: underline; }
 
 .avatar-ring {
   position: absolute;
-  inset: -6px;
+  inset: 5px;
   border-radius: 50%;
-  border: 2px dashed rgba(88, 166, 255, 0.35);
+  border: 2px dashed rgba(88, 166, 255, 0.5);
   animation: spin 24s linear infinite;
   pointer-events: none;
 }
@@ -851,13 +1007,15 @@ a:hover { text-decoration: underline; }
 .release {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px 16px;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px 18px;
   transition: transform 0.25s, border-color 0.25s;
 }
+.release > div { min-width: 0; flex: 1 1 auto; }
 .release:hover { transform: translateX(6px); border-color: #484f58; }
 .release-emoji { font-size: 26px; }
 .release-tag {
@@ -869,7 +1027,7 @@ a:hover { text-decoration: underline; }
   padding: 2px 10px;
   white-space: nowrap;
 }
-.release-name { font-weight: 600; font-size: 15px; }
+.release-name { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
 .release-issuer { font-size: 13px; color: var(--text-muted); }
 .release .latest {
   margin-left: auto;
@@ -883,6 +1041,12 @@ a:hover { text-decoration: underline; }
 }
 
 /* ============ contact ============ */
+/* fill the remaining viewport so this last section can scroll up to the
+   top when its tab is clicked (short content otherwise gets stuck at the
+   bottom and the wrong tab highlights) */
+#contact {
+  min-height: calc(100vh - 180px);
+}
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -943,6 +1107,71 @@ a:hover { text-decoration: underline; }
   transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.revealed { opacity: 1; transform: none; }
+
+/* ============ responsive: large / ultrawide (up to ~2800px) ============ */
+@media (min-width: 1700px) {
+  .gh-header-inner,
+  .gh-tabs-inner,
+  .page { max-width: 1520px; }
+}
+@media (min-width: 2200px) {
+  .gh-header-inner,
+  .gh-tabs-inner,
+  .page { max-width: 1840px; }
+  .page { grid-template-columns: 340px 1fr; gap: 44px; }
+}
+@media (min-width: 2600px) {
+  .gh-header-inner,
+  .gh-tabs-inner,
+  .page { max-width: 2100px; }
+  html { font-size: 18px; }
+}
+
+/* ============ responsive: tablet ============ */
+@media (max-width: 900px) {
+  .page { padding: 24px 18px 64px; gap: 24px; }
+}
+
+/* ============ responsive: phones ============ */
+@media (max-width: 600px) {
+  .gh-header { padding: 0 12px; }
+  .gh-header-inner { gap: 10px; height: 56px; }
+  .gh-tabs { top: 56px; padding: 0 8px; }
+  .gh-tabs-inner { gap: 2px; }
+  .gh-tab { padding: 11px 10px; font-size: 13px; }
+  .gh-nav a { padding: 6px 8px; font-size: 13px; }
+  .page { padding: 18px 12px 56px; gap: 22px; }
+  .profile-card { position: static; }
+  .avatar-wrap { max-width: 220px; margin: 0 auto; }
+  .profile-name { font-size: 21px; }
+  .readme-body { padding: 18px 16px; }
+  .readme-h1 { font-size: 21px; }
+  .typed-line { font-size: 15px; }
+  .stat-value { font-size: 23px; }
+  .repo-card { padding: 16px; }
+  .terminal-body { font-size: 12px; padding: 14px; }
+}
+
+/* ============ responsive: small phones (down to ~300px) ============ */
+@media (max-width: 380px) {
+  .gh-header { padding: 0 10px; }
+  .gh-header-inner { gap: 6px; }
+  .gh-logo svg { width: 26px; height: 26px; }
+  .gh-nav { gap: 0; }
+  .gh-nav a { padding: 5px 6px; font-size: 12px; }
+  .page { padding: 16px 10px 48px; }
+  .readme-body { padding: 14px 12px; }
+  .readme-h1 { font-size: 19px; }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .stat-value { font-size: 20px; }
+  .stat-label { font-size: 11px; }
+  .repo-card,
+  .skill-group-card { padding: 13px; }
+  .repo-title .name { font-size: 15px; }
+  .contact-card { padding: 13px 14px; }
+  .badge-circle { width: 48px; height: 48px; font-size: 20px; }
+  #contact { min-height: calc(100vh - 140px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

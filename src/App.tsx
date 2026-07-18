@@ -16,27 +16,29 @@ export default function App() {
     <>
       <div className="bg-fx" />
       <Starfield />
-      <Header />
-      <div className="page">
-        <ProfileSidebar />
-        <main className="main-col" id="overview">
-          <Readme />
-          <StatsStrip />
-          <ContributionGraph />
-          <Terminal />
-          <Projects />
-          <Skills />
-          <Journey />
-          <Contact />
-        </main>
-      </div>
-      <footer className="gh-footer">
+      <div className="app-shell">
+        <Header />
+        <div className="page">
+          <ProfileSidebar />
+          <main className="main-col" id="overview">
+            <Readme />
+            <StatsStrip />
+            <ContributionGraph />
+            <Terminal />
+            <Projects />
+            <Skills />
+            <Journey />
+            <Contact />
+          </main>
+        </div>
+        <footer className="gh-footer">
         <p>
           Designed &amp; built with <span className="heart">♥</span> by{" "}
           {profile.name} — inspired by the GitHub UI.
         </p>
         <p>© {new Date().getFullYear()} · React + TypeScript + Vite</p>
-      </footer>
+        </footer>
+      </div>
     </>
   );
 }
