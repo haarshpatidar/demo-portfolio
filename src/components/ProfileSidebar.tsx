@@ -4,10 +4,10 @@ import { LocationIcon, MailIcon, LinkIcon, PeopleIcon } from "./Icons";
 
 const BADGES = [
   { emoji: "🎯", tip: "100+ LeetCode solved" },
-  { emoji: "⚛️", tip: "MERN Stack Developer" },
+  { emoji: "⚛️", tip: "React & Next.js Developer" },
+  { emoji: "🔐", tip: "RBAC + 2FA Auth (NextAuth)" },
+  { emoji: "🧩", tip: "Atomic Design Systems" },
   { emoji: "🤖", tip: "Salesforce AI Associate" },
-  { emoji: "🗄️", tip: "NPTEL DBMS Certified" },
-  { emoji: "🚀", tip: "3 Full-Stack Projects Shipped" },
 ];
 
 export default function ProfileSidebar() {
@@ -28,7 +28,7 @@ export default function ProfileSidebar() {
         ) : (
           <div className="avatar-fallback">HP</div>
         )}
-        <div className="status-badge" title="Open to work!">💻</div>
+        <div className="status-badge" title="Building at Bestpeers">💻</div>
       </div>
 
       <h1 className="profile-name">{profile.name}</h1>
@@ -44,9 +44,9 @@ export default function ProfileSidebar() {
 
       <div className="followers-row">
         <PeopleIcon />
-        <span><b>100+</b> job seekers helped</span>
+        <span><b>Bestpeers</b> · Frontend Dev</span>
         <span>·</span>
-        <span><b>3</b> platforms shipped</span>
+        <span><b>100+</b> LeetCode solved</span>
       </div>
 
       <ul className="profile-meta">

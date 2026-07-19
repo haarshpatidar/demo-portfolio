@@ -20,7 +20,7 @@ function RepoCard({ repo }: { repo: Repo }) {
       <div className="repo-title">
         <span>{repo.emoji}</span>
         <span className="name">{repo.name}</span>
-        <span className="visibility">Public</span>
+        <span className="visibility">{repo.visibility}</span>
       </div>
       <p className="repo-desc">{repo.description}</p>
       <ul className="repo-highlights">

@@ -30,10 +30,10 @@ export default function Journey() {
           <div className="commit">
             <div>
               <span className="commit-hash">HEAD</span>
-              <span className="commit-branch">next-role</span>
+              <span className="commit-branch">career</span>
             </div>
-            <div className="commit-title">Your team? 🚀</div>
-            <div className="commit-meta">Ready to merge — open to opportunities</div>
+            <div className="commit-title">Frontend Developer @ Bestpeers 🚀</div>
+            <div className="commit-meta">Sept 2025 – Present · building production apps with Next.js</div>
           </div>
         </div>
       </section>

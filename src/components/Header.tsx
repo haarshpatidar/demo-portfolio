@@ -9,13 +9,15 @@ import {
   RocketIcon,
   TagIcon,
   MailIcon,
+  BriefcaseIcon,
   ThreeBarsIcon,
   XIcon,
 } from "./Icons";
-import { repos, certifications } from "../data/resume";
+import { repos, certifications, experience } from "../data/resume";
 
 const TABS = [
   { id: "overview", label: "Overview", icon: <BookIcon /> },
+  { id: "experience", label: "Experience", icon: <BriefcaseIcon />, count: experience.length },
   { id: "projects", label: "Repositories", icon: <RepoIcon />, count: repos.length },
   { id: "skills", label: "Skills", icon: <CodeIcon /> },
   { id: "journey", label: "Journey", icon: <RocketIcon /> },

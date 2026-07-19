@@ -2,15 +2,15 @@ import { useEffect, useState } from "react";
 import { profile } from "../data/resume";
 
 const PHRASES = [
-  "Full-Stack MERN Developer",
-  "React + Next.js Enthusiast",
-  "DSA Problem Solver — 100+ on LeetCode",
-  "Building things people actually use",
+  "Frontend Developer @ Bestpeers",
+  "React · Next.js · TypeScript",
+  "Atomic Design + clean components",
+  "DSA problem solver — 100+ on LeetCode",
 ];
 
 const CHIPS = [
-  "C++", "Java", "JavaScript", "TypeScript", "React.js", "Next.js",
-  "Node.js", "Express.js", "MongoDB", "SQL", "Tailwind CSS", "Firebase",
+  "TypeScript", "React.js", "Next.js", "Node.js", "Express.js", "MongoDB",
+  "NextAuth.js", "Zustand", "TanStack Query", "Tailwind CSS", "Zod", "Firebase",
 ];
 
 export default function Readme() {
@@ -51,13 +51,17 @@ export default function Readme() {
           <span className="cursor-blink" />
         </div>
         <p className="readme-text">
-          I'm a <strong>B.Tech Information Technology</strong> graduate from Acropolis
+          I'm a <strong>Frontend Developer at Bestpeers</strong> and a{" "}
+          <strong>B.Tech Information Technology</strong> graduate from Acropolis
           Institute of Technology and Research, Indore. I build{" "}
-          <strong>full-stack web applications</strong> end to end — from designing
-          responsive UIs in React and Tailwind, to shipping secure Node.js APIs backed
-          by MongoDB. My projects have served <strong>100+ job seekers</strong>,
-          handled <strong>1,000+ products</strong>, and listed{" "}
-          <strong>50+ rental properties</strong>.
+          <strong>scalable, production-grade web apps</strong> with Next.js, React and
+          TypeScript — from secure authentication and <strong>role-based access
+          control</strong> to reusable, <strong>Atomic-Design</strong> component systems.
+        </p>
+        <p className="readme-text">
+          On the <strong>LoanBook Agency Portal</strong> I engineered role-based
+          financial workflows for PowerUser, Admin and NormalUser, with audit tracking,
+          PDF reporting, and performance tuning via code-splitting and lazy loading.
         </p>
         <p className="readme-text">
           When I'm not shipping features, I'm grinding <strong>Data Structures &

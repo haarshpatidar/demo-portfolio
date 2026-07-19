@@ -87,6 +87,12 @@ export const TagIcon = ({ size = 16, className }: IconProps) => (
   </svg>
 );
 
+export const BriefcaseIcon = ({ size = 16, className }: IconProps) => (
+  <svg viewBox="0 0 16 16" width={size} height={size} fill="currentColor" className={className} aria-hidden="true">
+    <path d="M6.75 0h2.5C10.216 0 11 .784 11 1.75V3h2.25c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 13.25 15H2.75A1.75 1.75 0 0 1 1 13.25v-8.5C1 3.784 1.784 3 2.75 3H5V1.75C5 .784 5.784 0 6.75 0ZM2.75 4.5a.25.25 0 0 0-.25.25V8h11V4.75a.25.25 0 0 0-.25-.25Zm10.5 5H2.5v3.75c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25Zm-3.5-8a.25.25 0 0 0-.25-.25h-2.5a.25.25 0 0 0-.25.25V3h3Z" />
+  </svg>
+);
+
 export const ThreeBarsIcon = ({ size = 16, className }: IconProps) => (
   <svg viewBox="0 0 16 16" width={size} height={size} fill="currentColor" className={className} aria-hidden="true">
     <path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z" />

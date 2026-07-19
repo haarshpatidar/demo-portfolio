@@ -3,6 +3,7 @@ import ProfileSidebar from "./components/ProfileSidebar";
 import Readme from "./components/Readme";
 import StatsStrip from "./components/StatsStrip";
 import ContributionGraph from "./components/ContributionGraph";
+import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Terminal from "./components/Terminal";
@@ -25,6 +26,7 @@ export default function App() {
             <StatsStrip />
             <ContributionGraph />
             <Terminal />
+            <Experience />
             <Projects />
             <Skills />
             <Journey />

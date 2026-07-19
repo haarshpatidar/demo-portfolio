@@ -8,21 +8,21 @@ interface TermEntry {
 const SCRIPT: TermEntry[] = [
   {
     cmd: "whoami",
-    out: ["harsh-patidar — Full-Stack Developer (MERN) · Indore, India"],
+    out: ["harsh-patidar — Frontend Developer (React · Next · TypeScript) · Indore, India"],
   },
   {
-    cmd: "cat education.txt",
+    cmd: "cat experience.txt",
     out: [
-      "B.Tech IT @ Acropolis Institute of Technology and Research (2021–2025)",
-      "Senior Secondary @ Agarwal Public School (2021) — 67.83%",
+      "Bestpeers — Frontend Developer (Sept 2025 – Present)",
+      "Next.js · React · TypeScript · NextAuth 2FA · Zustand · React Query",
     ],
   },
   {
     cmd: "git log --oneline --author=harsh",
     out: [
-      "f3a9c21 feat: career-growth — job platform for 100+ seekers",
-      "b7e04d8 feat: estate — rentals platform, 50+ properties",
-      "1c5f6aa feat: mern-ecommerce — 1,000+ products, full checkout",
+      "f3a9c21 feat(loanbook): RBAC + NextAuth 2FA for 3 user roles",
+      "b7e04d8 feat(hexaloop): Next.js service site w/ Atomic Design",
+      "1c5f6aa perf: code-splitting + lazy loading for faster loads",
     ],
   },
   {
@@ -30,8 +30,8 @@ const SCRIPT: TermEntry[] = [
     out: ["✔ 100+ problems solved · DSA · C++ · still counting…"],
   },
   {
-    cmd: "npx hire-harsh",
-    out: ["📬 harshpatidar2452004@gmail.com  📞 +91-6265300768", "Status: OPEN TO WORK ✅"],
+    cmd: "npx contact-harsh",
+    out: ["📬 harshpatidar2452004@gmail.com  📞 +91-6265300768", "Status: Frontend Dev @ Bestpeers · open to connect ✅"],
   },
 ];
 
@@ -87,7 +87,7 @@ export default function Terminal() {
           ...entry.out.map<Line>((o) => ({
             kind: "out",
             text: o,
-            hl: o.includes("OPEN TO WORK"),
+            hl: o.includes("Status:"),
           })),
         ]);
         await wait(650);
